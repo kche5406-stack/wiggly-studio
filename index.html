@@ -6,175 +6,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#ffffff">
 <title>Wiggly Studio</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#f7f7f9;
- color:#333;
- font-family:-apple-system,BlinkMacSystemFont,sans-serif;
- overflow:hidden;
-}
+body{margin:0;background:#f7f7f9;color:#333;font-family:-apple-system,BlinkMacSystemFont,sans-serif;overflow:hidden}
 button,input{font:inherit}
 button{border:0;cursor:pointer}
-header{
- height:55px;
- background:white;
- border-bottom:1px solid #e7e7eb;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 16px;
-}
+header{height:55px;background:white;border-bottom:1px solid #e7e7eb;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
 .logo{font-weight:800;font-size:19px}
 .logo span{color:#9278cf}
-.topbtn{
- background:#f1eff7;
- border-radius:10px;
- padding:9px 13px;
- color:#444;
- font-size:14px;
-}
-main{
- height:calc(100dvh - 55px);
- display:flex;
- flex-direction:column;
-}
-.toolbar{
- background:white;
- padding:10px 12px;
- display:flex;
- gap:8px;
- align-items:center;
- overflow-x:auto;
- white-space:nowrap;
- border-bottom:1px solid #eee;
-}
-.tool{
- background:#f4f3f7;
- border:1px solid transparent;
- border-radius:10px;
- padding:10px 13px;
- font-size:13px;
- flex-shrink:0;
-}
-.tool.active{
- background:#eee8fa;
- border-color:#b9a6e5;
- color:#6849a5;
- font-weight:700;
-}
-.settings{
- background:white;
- padding:10px 14px;
- border-bottom:1px solid #eee;
- display:flex;
- align-items:center;
- gap:13px;
- overflow-x:auto;
-}
-.setting{
- display:flex;
- align-items:center;
- gap:6px;
- font-size:12px;
- flex-shrink:0;
-}
-input[type=range]{
- width:95px;
- accent-color:#9278cf;
-}
-input[type=number]{
- width:62px;
- padding:6px;
- border:1px solid #ddd;
- border-radius:7px;
-}
-input[type=color]{
- width:35px;
- height:32px;
- border:0;
- background:none;
- padding:0;
-}
-#hex{
- width:85px;
- border:1px solid #ddd;
- border-radius:7px;
- padding:7px;
- font-size:12px;
-}
-.workspace{
- flex:1;
- min-height:0;
- padding:12px;
- display:flex;
-}
-.canvas-wrap{
- flex:1;
- min-height:0;
- position:relative;
- background:white;
- border:1px solid #e6e4eb;
- border-radius:12px;
- overflow:hidden;
- box-shadow:0 2px 10px #00000008;
-}
-canvas{
- width:100%;
- height:100%;
- display:block;
- touch-action:none;
-}
-.palette{
- background:white;
- padding:10px 14px;
- border-top:1px solid #eee;
- display:flex;
- align-items:center;
- gap:9px;
- overflow-x:auto;
- min-height:54px;
-}
-.swatch{
- width:26px;
- height:26px;
- border-radius:50%;
- border:2px solid #ddd;
- flex-shrink:0;
-}
-.swatch.active{
- outline:2px solid #9278cf;
- outline-offset:2px;
-}
-#paletteAdd{
- background:#f0edf7;
- border-radius:50%;
- width:28px;
- height:28px;
- flex-shrink:0;
-}
-.footer{
- background:white;
- padding:9px 12px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- border-top:1px solid #eee;
-}
-.footer button{
- padding:10px 14px;
- border-radius:9px;
- background:#f1eff7;
- font-size:14px;
-}
-.footer .save{
- background:#9278cf;
- color:white;
- font-weight:700;
-}
+.topbtn{background:#f1eff7;border-radius:10px;padding:9px 13px;color:#444;font-size:14px}
+main{height:calc(100dvh - 55px);display:flex;flex-direction:column}
+.toolbar,.settings,.palette,.footer{background:white;display:flex;align-items:center;gap:9px;overflow-x:auto;white-space:nowrap}
+.toolbar{padding:10px 12px;border-bottom:1px solid #eee}
+.tool{background:#f4f3f7;border:1px solid transparent;border-radius:10px;padding:10px 13px;font-size:13px;flex-shrink:0}
+.tool.active{background:#eee8fa;border-color:#b9a6e5;color:#6849a5;font-weight:700}
+.settings{padding:10px 14px;border-bottom:1px solid #eee;gap:13px}
+.setting{display:flex;align-items:center;gap:6px;font-size:12px;flex-shrink:0}
+input[type=range]{width:95px;accent-color:#9278cf}
+input[type=number]{width:62px;padding:6px;border:1px solid #ddd;border-radius:7px}
+input[type=color]{width:35px;height:32px;border:0;background:none;padding:0}
+#hex{width:85px;border:1px solid #ddd;border-radius:7px;padding:7px;font-size:12px}
+.workspace{flex:1;min-height:0;padding:12px;display:flex}
+.canvas-wrap{flex:1;min-height:0;position:relative;background:white;border:1px solid #e6e4eb;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #00000008}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.palette{padding:10px 14px;border-top:1px solid #eee;min-height:54px}
+.swatch{width:26px;height:26px;border-radius:50%;border:2px solid #ddd;flex-shrink:0}
+.swatch.active{outline:2px solid #9278cf;outline-offset:2px}
+#swatches{display:flex;gap:9px}
+#paletteAdd{background:#f0edf7;border-radius:50%;width:28px;height:28px;flex-shrink:0}
+.footer{padding:9px 12px;justify-content:space-between;border-top:1px solid #eee}
+.footer button{padding:10px 14px;border-radius:9px;background:#f1eff7;font-size:14px}
+.footer .save{background:#9278cf;color:white;font-weight:700}
 .footer button:disabled{opacity:.35}
 @media(min-width:700px){
  .toolbar,.settings,.palette,.footer{justify-content:center}
@@ -182,16 +44,12 @@ canvas{
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">Wiggly <span>Studio</span></div>
  <button class="topbtn" id="clear">새 그림</button>
 </header>
-
 <main>
-
  <div class="toolbar">
   <button class="tool active" data-tool="wiggly">〰 드로잉</button>
   <button class="tool" data-tool="paint1">● 채색 1</button>
@@ -199,40 +57,23 @@ canvas{
   <button class="tool" data-tool="paint3">▤ 채색 3</button>
   <button class="tool" data-tool="eraser">▱ 지우개</button>
  </div>
-
  <div class="settings">
-
-  <div class="setting">
-   색상
-   <input type="color" id="color" value="#171717">
-  </div>
-
-  <div class="setting">
-   HEX
-   <input id="hex" value="#171717" maxlength="7">
-  </div>
-
-  <div class="setting">
-   굵기
+  <div class="setting">색상 <input type="color" id="color" value="#171717"></div>
+  <div class="setting">HEX <input id="hex" value="#171717" maxlength="7"></div>
+  <div class="setting">굵기
    <input type="range" id="size" min="0.5" max="80" step="0.1" value="5">
    <input type="number" id="sizeNum" min="0.5" max="80" step="0.1" value="5">
   </div>
-
  </div>
-
  <div class="workspace">
-  <div class="canvas-wrap">
-   <canvas id="canvas"></canvas>
-  </div>
+  <div class="canvas-wrap"><canvas id="canvas"></canvas></div>
  </div>
-
  <div class="palette">
   <span style="font-size:12px;color:#777">저장 색상</span>
-  <div id="swatches" style="display:flex;gap:9px"></div>
+  <div id="swatches"></div>
   <button id="paletteAdd">＋</button>
   <span id="paletteCount" style="font-size:11px;color:#888"></span>
  </div>
-
  <div class="footer">
   <div style="display:flex;gap:6px">
    <button id="undo" disabled>↶</button>
@@ -240,563 +81,254 @@ canvas{
   </div>
   <button id="save" class="save">GIF 저장</button>
  </div>
-
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
-
 <script>
-const canvas=document.getElementById('canvas');
-const ctx=canvas.getContext('2d');
-const wrap=document.querySelector('.canvas-wrap');
-
-let W=0;
-let H=0;
-let dpr=1;
-
-let strokes=[];
-let undone=[];
-let current=null;
-let tool='wiggly';
-let color='#171717';
-let size=5;
-let drawing=false;
-let animationId=null;
-
-let palette=[
- '#171717','#e94b64','#f5a623','#f5df52',
- '#65b96e','#4b91e8','#9164ce','#f5a9cf'
-];
-
-/* 캔버스 크기 */
-
-function resize(){
- const rect=wrap.getBoundingClientRect();
-
- if(!rect.width||!rect.height)return;
-
- W=rect.width;
- H=rect.height;
-
- dpr=Math.min(window.devicePixelRatio||1,2);
-
- canvas.width=Math.round(W*dpr);
- canvas.height=Math.round(H*dpr);
-
- render();
-}
-
-const observer=new ResizeObserver(resize);
-observer.observe(wrap);
-
-/* 실행 취소 및 다시 실행 */
-
-function updateHistory(){
- document.getElementById('undo').disabled=strokes.length===0;
- document.getElementById('redo').disabled=undone.length===0;
-}
-
-function undo(){
- if(strokes.length===0)return;
-
- undone.push(strokes.pop());
-
- if(undone.length>5){
-  undone.shift();
- }
-
- render();
- updateHistory();
-}
-
-function redo(){
- if(undone.length===0)return;
-
- strokes.push(undone.pop());
-
- render();
- updateHistory();
-}
-
-document.getElementById('undo').onclick=undo;
-document.getElementById('redo').onclick=redo;
-
-/* 선 그리기 */
-
-function drawStroke(c,s,time=0){
-
- if(!s.points.length)return;
-
- c.save();
-
- c.lineCap='round';
- c.lineJoin='round';
- c.lineWidth=s.size;
-
- if(s.tool==='eraser'){
-  c.globalCompositeOperation='destination-out';
-  c.strokeStyle='#000';
-  c.fillStyle='#000';
- }else{
-  c.globalCompositeOperation='source-over';
-  c.strokeStyle=s.color;
-  c.fillStyle=s.color;
- }
-
- if(s.tool==='paint2'){
-  c.shadowColor=s.color;
-  c.shadowBlur=s.size*.8;
-  c.globalAlpha=.55;
- }
-
- if(s.tool==='paint3'){
-  c.setLineDash([s.size*.65,s.size*.5]);
- }
-
- const p=s.points;
-
- if(p.length===1){
-  c.beginPath();
-  c.arc(p[0].x,p[0].y,s.size/2,0,Math.PI*2);
-  c.fill();
- }else{
-
-  c.beginPath();
-
-  let distance=0;
-
-  const first=p[0];
-  c.moveTo(first.x,first.y);
-
-  for(let i=1;i<p.length;i++){
-
-   const a=p[i-1];
-   const b=p[i];
-
-   const dx=b.x-a.x;
-   const dy=b.y-a.y;
-   const len=Math.hypot(dx,dy)||1;
-
-   distance+=len;
-
-   if(s.tool==='wiggly'){
-
-    const nx=-dy/len;
-    const ny=dx/len;
-
-    const amplitude=Math.min(s.size*.32,3.5);
-
-    const wave=
-     Math.sin(distance*.13+time*.0045)*amplitude+
-     Math.sin(distance*.055-time*.003)*amplitude*.4;
-
-    const midX=(a.x+b.x)/2+nx*wave;
-    const midY=(a.y+b.y)/2+ny*wave;
-
-    c.quadraticCurveTo(midX,midY,b.x,b.y);
-
-   }else{
-
-    c.lineTo(b.x,b.y);
-
-   }
-  }
-
-  c.stroke();
- }
-
- c.restore();
-}
-
-/* 캔버스 렌더링 */
-
-function render(target=ctx,time=performance.now(),scale=1,pixelRatio=dpr){
-
- target.save();
-
- target.setTransform(
-  pixelRatio*scale,
-  0,0,
-  pixelRatio*scale,
-  0,0
- );
-
- target.clearRect(0,0,W,H);
-
- target.fillStyle='#ffffff';
- target.fillRect(0,0,W,H);
-
- for(const s of strokes){
-  drawStroke(target,s,time);
- }
-
- target.restore();
-}
-
-/* 계속 움직이는 애니메이션 */
-
-function animate(time){
-
- render(ctx,time);
-
- animationId=requestAnimationFrame(animate);
-}
-
-cancelAnimationFrame(animationId);
-animationId=requestAnimationFrame(animate);
-
-/* 펜 좌표 계산 */
-
-function getPoint(e){
-
- const rect=canvas.getBoundingClientRect();
-
- return {
-  x:(e.clientX-rect.left)*(W/rect.width),
-  y:(e.clientY-rect.top)*(H/rect.height)
- };
-
-}
-
-/* 펜 입력 */
-
-canvas.addEventListener('pointerdown',e=>{
-
- if(e.pointerType==='touch')return;
-
- if(e.pointerType!=='pen'&&e.pointerType!=='mouse')return;
-
- e.preventDefault();
-
- if(drawing)return;
-
- drawing=true;
-
- try{
-  canvas.setPointerCapture(e.pointerId);
- }catch(err){}
-
- const p=getPoint(e);
-
- current={
-  tool:tool,
-  color:color,
-  size:size,
-  points:[{
-   x:p.x,
-   y:p.y,
-   pressure:e.pressure||.5
-  }]
- };
-
- strokes.push(current);
-
- undone=[];
-
- updateHistory();
-});
-
-canvas.addEventListener('pointermove',e=>{
-
- if(!drawing||!current)return;
-
- if(e.pointerType==='touch')return;
-
- e.preventDefault();
-
- const events=e.getCoalescedEvents
-  ?e.getCoalescedEvents()
-  :[e];
-
- for(const ev of events){
-
-  const p=getPoint(ev);
-  const last=current.points[current.points.length-1];
-
-  if(Math.hypot(p.x-last.x,p.y-last.y)<.25)continue;
-
-  current.points.push({
-   x:p.x,
-   y:p.y,
-   pressure:ev.pressure||.5
-  });
- }
-
-});
-
-function stopDrawing(e){
-
- if(!drawing)return;
-
- drawing=false;
- current=null;
-
- render();
-}
-
-canvas.addEventListener('pointerup',stopDrawing);
-canvas.addEventListener('pointercancel',stopDrawing);
-canvas.addEventListener('lostpointercapture',stopDrawing);
-
-/* 펜 선택 */
-
-document.querySelectorAll('[data-tool]').forEach(b=>{
-
- b.onclick=()=>{
-
-  tool=b.dataset.tool;
-
-  document.querySelectorAll('[data-tool]').forEach(x=>{
-   x.classList.toggle('active',x===b);
-  });
-
-  if(tool==='wiggly'){
-   color='#171717';
-   updateColor();
-  }
-
- };
-
-});
-
-/* 색상 */
-
-function updateColor(){
-
- document.getElementById('color').value=color;
- document.getElementById('hex').value=color;
-
-}
-
-document.getElementById('color').oninput=e=>{
-
- color=e.target.value;
-
- document.getElementById('hex').value=color;
-
-};
-
-document.getElementById('hex').onchange=e=>{
-
- const v=e.target.value.trim();
-
- if(/^#[0-9a-fA-F]{6}$/.test(v)){
-  color=v.toLowerCase();
- }
-
- updateColor();
-
-};
-
-/* 굵기 */
-
-document.getElementById('size').oninput=e=>{
-
- size=Number(e.target.value);
-
- document.getElementById('sizeNum').value=size;
-
-};
-
-document.getElementById('sizeNum').onchange=e=>{
-
- size=Math.max(.5,Math.min(80,Number(e.target.value)||5));
-
- e.target.value=size;
-
- document.getElementById('size').value=size;
-
-};
-
-/* 색상 팔레트 */
-
-function renderPalette(){
-
- const root=document.getElementById('swatches');
-
- root.innerHTML='';
-
- palette.forEach(c=>{
-
-  const b=document.createElement('button');
-
-  b.className='swatch';
-  b.style.background=c;
-  b.title=c;
-
-  b.onclick=()=>{
-
-   color=c;
-   updateColor();
-
-   document.querySelectorAll('.swatch').forEach(x=>{
-    x.classList.remove('active');
-   });
-
-   b.classList.add('active');
-
-  };
-
-  root.appendChild(b);
-
- });
-
- document.getElementById('paletteCount').textContent=
-  palette.length+'색';
-
-}
-
-document.getElementById('paletteAdd').onclick=()=>{
-
- if(palette.length>=40){
-  alert('색상은 최대 40개까지 저장할 수 있어요.');
-  return;
- }
-
- if(!palette.includes(color)){
-  palette.push(color);
- }
-
- renderPalette();
-
- try{
-  localStorage.setItem('wigglyPalette',JSON.stringify(palette));
- }catch(e){}
-
-};
+const $=id=>document.getElementById(id);
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),wrap=document.querySelector('.canvas-wrap');
+let W=0,H=0,dpr=1,strokes=[],undone=[],current=null,drawing=false,tool='wiggly',size=5,frame=0;
+
+const colors={wiggly:'#171717',paint1:'#e94b64',paint2:'#4b91e8',paint3:'#65b96e',eraser:'#ffffff'};
+let color=colors.wiggly;
+let palette=['#171717','#e94b64','#f5a623','#f5df52','#65b96e','#4b91e8','#9164ce','#f5a9cf'];
 
 try{
  const saved=JSON.parse(localStorage.getItem('wigglyPalette'));
- if(Array.isArray(saved)){
-  palette=saved.filter(x=>/^#[0-9a-fA-F]{6}$/.test(x)).slice(0,40);
- }
+ if(Array.isArray(saved))palette=saved.filter(c=>/^#[0-9a-f]{6}$/i.test(c)).slice(0,40);
 }catch(e){}
 
+/* 캔버스 크기 */
+function resize(){
+ const r=wrap.getBoundingClientRect();
+ if(!r.width||!r.height)return;
+ const oldW=W,oldH=H;
+ W=r.width;H=r.height;
+ dpr=Math.min(devicePixelRatio||1,1.5);
+ if(oldW&&oldH){
+  const sx=W/oldW,sy=H/oldH,ss=Math.sqrt(sx*sy);
+  strokes.forEach(s=>{
+   s.size*=ss;
+   s.points.forEach(p=>{p.x*=sx;p.y*=sy});
+  });
+ }
+ canvas.width=Math.round(W*dpr);
+ canvas.height=Math.round(H*dpr);
+ render();
+}
+new ResizeObserver(resize).observe(wrap);
+
+/* 애니메이션 변형 */
+function deform(p,t){
+ const x=p.x,y=p.y;
+ const dx=Math.sin(y*.025+t*.002+x*.006)*1.5+Math.sin(x*.018-t*.0014)*.8;
+ const dy=Math.sin(x*.022+t*.0018+y*.004)*1.5+Math.sin(y*.019-t*.0012)*.7;
+ return {x:x+dx,y:y+dy};
+}
+
+/* 선 그리기 */
+function drawStroke(c,s,t){
+ const p=s.points;
+ if(!p.length)return;
+ c.save();
+ c.lineCap='round';c.lineJoin='round';c.lineWidth=s.size;
+ c.globalCompositeOperation='source-over';
+ c.globalAlpha=1;
+ c.shadowBlur=0;
+ c.setLineDash([]);
+
+ if(s.tool==='paint2'){c.shadowColor=s.color;c.shadowBlur=s.size*.8;c.globalAlpha=.55}
+ if(s.tool==='paint3')c.setLineDash([s.size*.65,s.size*.5]);
+
+ c.strokeStyle=s.color;c.fillStyle=s.color;
+
+ const first=deform(p[0],t);
+ if(p.length===1){
+  c.beginPath();c.arc(first.x,first.y,s.size/2,0,Math.PI*2);c.fill();
+ }else{
+  c.beginPath();c.moveTo(first.x,first.y);
+  let distance=0,prev=first;
+  for(let i=1;i<p.length;i++){
+   const next=deform(p[i],t);
+   const dx=next.x-prev.x,dy=next.y-prev.y;
+   const len=Math.hypot(dx,dy)||1;
+   distance+=len;
+   if(s.tool==='wiggly'){
+    const wave=Math.sin(distance*.13+t*.004)*Math.min(s.size*.18,2);
+    const mx=(prev.x+next.x)/2-dy/len*wave;
+    const my=(prev.y+next.y)/2+dx/len*wave;
+    c.quadraticCurveTo(mx,my,next.x,next.y);
+   }else c.lineTo(next.x,next.y);
+   prev=next;
+  }
+  c.stroke();
+ }
+ c.restore();
+}
+
+/* 레이어: 채색 → 드로잉 */
+function render(target=ctx,t=performance.now(),scale=1,ratio=dpr){
+ target.save();
+ target.setTransform(ratio*scale,0,0,ratio*scale,0,0);
+ target.clearRect(0,0,W,H);
+ target.fillStyle='#fff';target.fillRect(0,0,W,H);
+
+ for(const s of strokes)if(s.tool.startsWith('paint'))drawStroke(target,s,t);
+ for(const s of strokes)if(!s.tool.startsWith('paint'))drawStroke(target,s,t);
+
+ target.restore();
+}
+function animate(t){render(ctx,t);frame=requestAnimationFrame(animate)}
+frame=requestAnimationFrame(animate);
+
+/* 실행 취소 */
+function history(){
+ $('undo').disabled=!strokes.length;
+ $('redo').disabled=!undone.length;
+}
+function undo(){
+ if(!strokes.length)return;
+ undone.push(strokes.pop());render();history();
+}
+function redo(){
+ if(!undone.length)return;
+ strokes.push(undone.pop());render();history();
+}
+$('undo').onclick=undo;
+$('redo').onclick=redo;
+
+/* 입력 좌표 */
+function point(e){
+ const r=canvas.getBoundingClientRect();
+ return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'||drawing)return;
+ e.preventDefault();
+ drawing=true;
+ try{canvas.setPointerCapture(e.pointerId)}catch(err){}
+ const p=point(e);
+ current={tool,color:tool==='eraser'?'#fff':color,size,points:[p]};
+ strokes.push(current);undone=[];history();
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!drawing||!current||e.pointerType==='touch')return;
+ e.preventDefault();
+ const events=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+ for(const ev of events){
+  const p=point(ev),last=current.points[current.points.length-1];
+  if(Math.hypot(p.x-last.x,p.y-last.y)>.25)current.points.push(p);
+ }
+});
+function stop(){
+ if(!drawing)return;
+ drawing=false;current=null;
+}
+canvas.addEventListener('pointerup',stop);
+canvas.addEventListener('pointercancel',stop);
+canvas.addEventListener('lostpointercapture',stop);
+
+/* 도구 선택 및 색상 기억 */
+function updateColor(){
+ $('color').value=color;
+ $('hex').value=color;
+ document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('active',b.dataset.color===color));
+}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{
+ tool=b.dataset.tool;
+ document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));
+ color=colors[tool]||color;
+ updateColor();
+});
+function changeColor(v){
+ color=v.toLowerCase();
+ if(tool!=='eraser')colors[tool]=color;
+ updateColor();
+}
+$('color').oninput=e=>changeColor(e.target.value);
+$('hex').onchange=e=>{
+ const v=e.target.value.trim();
+ if(/^#[0-9a-f]{6}$/i.test(v))changeColor(v);
+ else updateColor();
+};
+
+/* 굵기 */
+$('size').oninput=e=>{$('sizeNum').value=size=Number(e.target.value)};
+$('sizeNum').onchange=e=>{
+ size=Math.max(.5,Math.min(80,Number(e.target.value)||5));
+ e.target.value=size;$('size').value=size;
+};
+
+/* 팔레트 */
+function renderPalette(){
+ $('swatches').innerHTML='';
+ palette.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='swatch';b.style.background=c;b.dataset.color=c;b.title=c;
+  b.onclick=()=>changeColor(c);
+  $('swatches').appendChild(b);
+ });
+ $('paletteCount').textContent=palette.length+'색';
+ updateColor();
+}
+$('paletteAdd').onclick=()=>{
+ if(palette.length>=40)return alert('색상은 최대 40개까지 저장할 수 있어요.');
+ if(!palette.includes(color))palette.push(color);
+ localStorage.setItem('wigglyPalette',JSON.stringify(palette));
+ renderPalette();
+};
 renderPalette();
 
 /* 새 그림 */
-
-document.getElementById('clear').onclick=()=>{
-
+$('clear').onclick=()=>{
  if(!confirm('새 그림을 시작할까요? 현재 그림이 지워집니다.'))return;
-
- strokes=[];
- undone=[];
-
- render();
- updateHistory();
-
+ strokes=[];undone=[];render();history();
 };
 
 /* GIF 저장 */
-
 async function exportGIF(){
-
- const btn=document.getElementById('save');
-
- if(!window.GIF){
-  alert('GIF 저장 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
-  return;
- }
-
- if(W<=0||H<=0)return;
-
- btn.disabled=true;
- btn.textContent='GIF 만드는 중...';
-
+ const btn=$('save');
+ if(!window.GIF)return alert('GIF 도구를 불러오지 못했어요.');
+ if(!W||!H)return;
+ btn.disabled=true;btn.textContent='GIF 만드는 중...';
  try{
-
   const outW=Math.min(640,Math.round(W));
   const outH=Math.max(1,Math.round(H*outW/W));
-
   const temp=document.createElement('canvas');
-
-  temp.width=outW;
-  temp.height=outH;
-
+  temp.width=outW;temp.height=outH;
   const tc=temp.getContext('2d');
-
   const gif=new GIF({
-   workers:2,
-   quality:10,
-   width:outW,
-   height:outH,
+   workers:2,quality:10,width:outW,height:outH,
    workerScript:'https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js',
    background:'#ffffff'
   });
-
-  const frames=24;
-  const delay=85;
-
+  const frames=24,delay=85;
   for(let i=0;i<frames;i++){
-
-   render(
-    tc,
-    i*delay,
-    outW/W,
-    1
-   );
-
-   gif.addFrame(temp,{
-    copy:true,
-    delay:delay
-   });
-
+   render(tc,i*delay,outW/W,1);
+   gif.addFrame(temp,{copy:true,delay});
   }
-
   gif.on('finished',blob=>{
-
-   const url=URL.createObjectURL(blob);
-
-   const a=document.createElement('a');
-
-   a.href=url;
-   a.download='wiggly-studio.gif';
-
-   document.body.appendChild(a);
-   a.click();
-   a.remove();
-
-   setTimeout(()=>{
-    URL.revokeObjectURL(url);
-   },5000);
-
-   btn.disabled=false;
-   btn.textContent='GIF 저장';
-
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='wiggly-studio.gif';
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),5000);
+   btn.disabled=false;btn.textContent='GIF 저장';
   });
-
   gif.on('abort',()=>{
-
-   btn.disabled=false;
-   btn.textContent='GIF 저장';
-
+   btn.disabled=false;btn.textContent='GIF 저장';
    alert('GIF 저장에 실패했어요.');
-
   });
-
   gif.render();
-
  }catch(err){
-
   console.error(err);
-
-  btn.disabled=false;
-  btn.textContent='GIF 저장';
-
+  btn.disabled=false;btn.textContent='GIF 저장';
   alert('GIF를 만들지 못했어요. 인터넷 연결을 확인해 주세요.');
-
  }
-
 }
-
-document.getElementById('save').onclick=exportGIF;
-
-/* 초기화 */
+$('save').onclick=exportGIF;
 
 updateColor();
-updateHistory();
-
+history();
 </script>
 </body>
 </html>
