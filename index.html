@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Wiggly Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f9;color:#333;font-family:-apple-system,BlinkMacSystemFont,sans-serif;overflow:hidden}
+header{height:55px;background:white;border-bottom:1px solid #e7e7eb;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-.6px}
+.logo span{color:#9278cf}
+button,input{font:inherit}
+button{border:0;cursor:pointer}
+.topbtn{background:#f1eff7;border-radius:10px;padding:9px 13px;color:#444;font-size:14px}
+main{height:calc(100dvh - 55px);display:flex;flex-direction:column}
+.toolbar{background:white;padding:10px 12px;display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #eee}
+.tool{background:#f4f3f7;border:1px solid transparent;border-radius:10px;padding:9px 12px;font-size:13px;flex-shrink:0}
+.tool.active{background:#eee8fa;border-color:#b9a6e5;color:#6849a5;font-weight:700}
+.divider{width:1px;height:28px;background:#ddd;flex-shrink:0}
+.settings{background:white;padding:10px 14px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:12px;overflow-x:auto}
+.setting{display:flex;align-items:center;gap:6px;font-size:12px;flex-shrink:0}
+input[type=range]{width:95px;accent-color:#9278cf}
+input[type=number]{width:58px;padding:5px;border:1px solid #ddd;border-radius:7px}
+input[type=color]{width:34px;height:32px;border:0;background:none;padding:0}
+#hex{width:85px;border:1px solid #ddd;border-radius:7px;padding:7px;font-size:12px}
+.workspace{flex:1;min-height:0;padding:12px;display:flex}
+.canvas-wrap{flex:1;min-height:0;position:relative;background:white;border:1px solid #e6e4eb;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px #00000008}
+canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.palette{background:white;padding:10px 14px;border-top:1px solid #eee;display:flex;align-items:center;gap:9px;overflow-x:auto;min-height:54px}
+.swatch{width:25px;height:25px;border-radius:50%;border:2px solid #ddd;flex-shrink:0}
+.swatch.active{outline:2px solid #9278cf;outline-offset:2px}
+#paletteAdd{background:#f0edf7;border-radius:50%;width:27px;height:27px;flex-shrink:0}
+#paletteCount{font-size:11px;color:#888}
+.footer{background:white;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #eee}
+.footer button{padding:10px 13px;border-radius:9px;background:#f1eff7;font-size:13px}
+.footer .save{background:#9278cf;color:white;font-weight:700}
+.footer button:disabled{opacity:.35}
+@media(min-width:700px){
+.toolbar,.settings,.palette,.footer{justify-content:center}
+.workspace{padding:18px 8%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Wiggly <span>Studio</span></div>
+ <button class="topbtn" id="clear">새 그림</button>
+</header>
+<main>
+ <div class="toolbar">
+  <button class="tool active" data-tool="wiggly">〰 드로잉</button>
+  <button class="tool" data-tool="paint1">● 채색 1</button>
+  <button class="tool" data-tool="paint2">◉ 채색 2</button>
+  <button class="tool" data-tool="paint3">▤ 채색 3</button>
+  <button class="tool" data-tool="eraser">▱ 지우개</button>
+ </div>
+ <div class="settings">
+  <div class="setting">
+   색상 <input type="color" id="color" value="#171717">
+  </div>
+  <div class="setting">
+   HEX <input id="hex" value="#171717" maxlength="7">
+  </div>
+  <div class="setting">
+   굵기 <input type="range" id="size" min="0.5" max="80" step="0.1" value="5">
+   <input type="number" id="sizeNum" min="0.5" max="80" step="0.1" value="5">
+  </div>
+  <div class="setting" id="pressureLabel">펜 압력 지원</div>
+ </div>
+ <div class="workspace">
+  <div class="canvas-wrap">
+   <canvas id="canvas"></canvas>
+  </div>
+ </div>
+ <div class="palette">
+  <span style="font-size:12px;color:#777">저장 색상</span>
+  <div id="swatches" style="display:flex;gap:9px"></div>
+  <button id="paletteAdd">＋</button>
+  <span id="paletteCount"></span>
+ </div>
+ <div class="footer">
+  <div style="display:flex;gap:6px">
+   <button id="undo" disabled>↶</button>
+   <button id="redo" disabled>↷</button>
+  </div>
+  <button id="save" class="save">GIF 저장</button>
+ </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+<script>
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+const wrap=document.querySelector('.canvas-wrap');
+
+let W=0,H=0;
+let strokes=[];
+let undone=[];
+let current=null;
+let tool='wiggly';
+let color='#171717';
+let size=5;
+let drawing=false;
+let palette=['#171717','#e94b64','#f5a623','#f5df52','#65b96e','#4b91e8','#9164ce','#f5a9cf'];
+
+function resize(){
+ const rect=wrap.getBoundingClientRect();
+ W=rect.width; H=rect.height;
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.round(W*dpr);
+ canvas.height=Math.round(H*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ render();
+}
+new ResizeObserver(resize).observe(wrap);
+
+function snapshot(){
+ return JSON.parse(JSON.stringify(strokes));
+}
+function updateHistory(){
+ document.getElementById('undo').disabled=strokes.length===0;
+ document.getElementById('redo').disabled=undone.length===0;
+}
+function undo(){
+ if(!strokes.length)return;
+ undone.push(strokes.pop());
+ if(undone.length>5)undone.shift();
+ render();updateHistory();
+}
+function redo(){
+ if(!undone.length)return;
+ strokes.push(undone.pop());
+ render();updateHistory();
+}
+document.getElementById('undo').onclick=undo;
+document.getElementById('redo').onclick=redo;
+
+function render(target=ctx,time=0,scale=1){
+ target.save();
+ target.setTransform(scale,0,0,scale,0,0);
+ target.clearRect(0,0,W,H);
+ target.fillStyle='#fff';
+ target.fillRect(0,0,W,H);
+ for(const s of strokes)drawStroke(target,s,time);
+ target.restore();
+}
+
+function drawStroke(c,s,time=0){
+ if(!s.points.length)return;
+ c.save();
+ c.lineCap='round';
+ c.lineJoin='round';
+ c.lineWidth=s.size;
+ if(s.tool==='eraser'){
+  c.globalCompositeOperation='destination-out';
+  c.strokeStyle='#000';
+  c.fillStyle='#000';
+ }else{
+  c.globalCompositeOperation='source-over';
+  c.strokeStyle=s.color;
+  c.fillStyle=s.color;
+ }
+ if(s.tool==='paint2'){
+  c.shadowColor=s.color;
+  c.shadowBlur=s.size*.8;
+  c.globalAlpha=.55;
+ }
+ if(s.tool==='paint3'){
+  c.setLineDash([s.size*.65,s.size*.5]);
+ }
+ const p=s.points;
+ if(p.length===1){
+  c.beginPath();
+  c.arc(p[0].x,p[0].y,s.size/2,0,Math.PI*2);
+  c.fill();
+ }else{
+  c.beginPath();
+  c.moveTo(p[0].x,p[0].y);
+  for(let i=1;i<p.length;i++){
+   let a=p[i-1],b=p[i];
+   if(s.tool==='wiggly'){
+    let dx=b.x-a.x,dy=b.y-a.y;
+    let len=Math.hypot(dx,dy)||1;
+    let nx=-dy/len,ny=dx/len;
+    let wobble=Math.sin(i*.9+time*.007)*Math.min(s.size*.28,2.5);
+    c.quadraticCurveTo(
+     (a.x+b.x)/2+nx*wobble,
+     (a.y+b.y)/2+ny*wobble,
+     b.x,b.y
+    );
+   }else{
+    c.lineTo(b.x,b.y);
+   }
+  }
+  c.stroke();
+ }
+ c.restore();
+}
+
+function getPoint(e){
+ const r=canvas.getBoundingClientRect();
+ return {x:e.clientX-r.left,y:e.clientY-r.top};
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch')return;
+ if(e.pointerType==='pen'||e.pointerType==='mouse'){
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  drawing=true;
+  current={
+   tool,color,size:tool==='eraser'?size:size,
+   points:[{...getPoint(e),pressure:e.pressure||.5}]
+  };
+  strokes.push(current);
+  undone=[];
+  render();updateHistory();
+ }
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!drawing||!current)return;
+ e.preventDefault();
+ const p=getPoint(e);
+ const last=current.points[current.points.length-1];
+ if(Math.hypot(p.x-last.x,p.y-last.y)<.4)return;
+ let pressure=e.pointerType==='pen'&&e.pressure>0?e.pressure:.5;
+ current.points.push({...p,pressure});
+ if(current.tool!=='eraser'&&current.tool!=='wiggly'){
+  current.size=size;
+ }
+ render();
+});
+function stopDrawing(){
+ if(!drawing)return;
+ drawing=false;
+ current=null;
+ render();
+}
+canvas.addEventListener('pointerup',stopDrawing);
+canvas.addEventListener('pointercancel',stopDrawing);
+canvas.addEventListener('lostpointercapture',stopDrawing);
+
+document.querySelectorAll('[data-tool]').forEach(b=>{
+ b.onclick=()=>{
+  tool=b.dataset.tool;
+  document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));
+  if(tool==='wiggly'){
+   color='#171717';
+   updateColor();
+  }
+ };
+});
+
+function updateColor(){
+ document.getElementById('color').value=color;
+ document.getElementById('hex').value=color;
+}
+document.getElementById('color').oninput=e=>{
+ color=e.target.value;
+ document.getElementById('hex').value=color;
+};
+document.getElementById('hex').onchange=e=>{
+ let v=e.target.value.trim();
+ if(/^#[0-9a-fA-F]{6}$/.test(v)){
+  color=v.toLowerCase();updateColor();
+ }else{
+  updateColor();
+ }
+};
+document.getElementById('size').oninput=e=>{
+ size=Number(e.target.value);
+ document.getElementById('sizeNum').value=size;
+};
+document.getElementById('sizeNum').onchange=e=>{
+ size=Math.max(.5,Math.min(80,Number(e.target.value)||5));
+ e.target.value=size;
+ document.getElementById('size').value=size;
+};
+
+function renderPalette(){
+ const root=document.getElementById('swatches');
+ root.innerHTML='';
+ palette.forEach(c=>{
+  const b=document.createElement('button');
+  b.className='swatch';
+  b.style.background=c;
+  b.title=c;
+  b.onclick=()=>{
+   color=c;updateColor();
+   document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));
+   b.classList.add('active');
+  };
+  root.appendChild(b);
+ });
+ document.getElementById('paletteCount').textContent=palette.length+'색';
+}
+document.getElementById('paletteAdd').onclick=()=>{
+ if(palette.length>=40){alert('색상은 최대 40개까지 저장할 수 있어요.');return;}
+ if(!palette.includes(color))palette.push(color);
+ renderPalette();
+};
+renderPalette();
+
+document.getElementById('clear').onclick=()=>{
+ if(!confirm('새 그림을 시작할까요? 현재 그림이 지워집니다.'))return;
+ strokes=[];undone=[];render();updateHistory();
+};
+
+async function exportGIF(){
+ const btn=document.getElementById('save');
+ if(!window.GIF){alert('GIF 저장 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');return;}
+ btn.disabled=true;btn.textContent='GIF 만드는 중...';
+ try{
+  const workerResponse=await fetch('https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js');
+  if(!workerResponse.ok)throw new Error('worker download failed');
+  const workerText=await workerResponse.text();
+  const workerURL=URL.createObjectURL(new Blob([workerText],{type:'application/javascript'}));
+  const outW=Math.min(640,Math.round(W));
+  const outH=Math.max(1,Math.round(H*outW/W));
+  const temp=document.createElement('canvas');
+  temp.width=outW;temp.height=outH;
+  const tc=temp.getContext('2d');
+  const gif=new GIF({
+   workers:2,quality:12,
+   width:outW,height:outH,
+   workerScript:workerURL,
+   background:'#ffffff'
+  });
+  for(let i=0;i<16;i++){
+   render(tc,i*110,outW/W);
+   gif.addFrame(temp,{copy:true,delay:110});
+  }
+  gif.on('finished',blob=>{
+   URL.revokeObjectURL(workerURL);
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement('a');
+   a.href=url;a.download='wiggly-studio.gif';
+   a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),3000);
+   btn.disabled=false;btn.textContent='GIF 저장';
+  });
+  gif.on('abort',()=>{
+   URL.revokeObjectURL(workerURL);
+   btn.disabled=false;btn.textContent='GIF 저장';
+   alert('GIF 저장에 실패했어요.');
+  });
+  gif.render();
+ }catch(err){
+  console.error(err);
+  btn.disabled=false;btn.textContent='GIF 저장';
+  alert('GIF를 만들지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+ }
+}
+document.getElementById('save').onclick=exportGIF;
+
+updateColor();
+updateHistory();
+</script>
+</body>
+</html>
